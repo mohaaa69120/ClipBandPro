@@ -1,0 +1,116 @@
+app/
+  page.tsx
+  layout.tsx
+components/
+  Navbar.tsx
+lib/
+  products.ts
+package.json
+next.config.js
+styles/
+  globals.css
+{
+  "name": "clipband",
+  "version": "1.0.0",
+  "private": true,
+  "scripts": {
+    "dev": "next dev",
+    "build": "next build",
+    "start": "next start"
+  },
+  "dependencies": {
+    "next": "14.2.0",
+    "react": "18.3.0",
+    "react-dom": "18.3.0"
+  }
+}
+/** @type {import('next').NextConfig} */
+const nextConfig = {
+  reactStrictMode: true
+};
+module.exports = nextConfig;
+body {
+  margin: 0;
+  font-family: Arial, Helvetica, sans-serif;
+  background: #0f0f0f;
+  color: white;
+}
+export const products = [
+  {
+    id: "1",
+    name: "ClipBand Pro",
+    price: 29,
+    description: "Support magnétique pour sabots de tondeuse"
+  },
+  {
+    id: "2",
+    name: "ClipBand Ultra",
+    price: 39,
+    description: "Version premium pour salons pros"
+  }
+];
+import "../styles/globals.css";
+import Navbar from "../components/Navbar";
+
+export default function RootLayout({
+  children
+}: {
+  children: React.ReactNode;
+}) {
+  return (
+    <html lang="fr">
+      <body>
+        <Navbar />
+        {children}
+      </body>
+    </html>
+  );
+}
+import { products } from "../lib/products";
+
+export default function Home() {
+  return (
+    <main style={{ padding: 40 }}>
+      <h1 style={{ color: "#d4af37" }}>ClipBand™</h1>
+
+      <p>Le support magnétique pour barbers professionnels</p>
+
+      <div style={{ marginTop: 30 }}>
+        {products.map((p) => (
+          <div
+            key={p.id}
+            style={{
+              border: "1px solid #333",
+              padding: 20,
+              marginBottom: 20
+            }}
+          >
+            <h2 style={{ color: "#d4af37" }}>{p.name}</h2>
+            <p>{p.description}</p>
+            <strong>{p.price} €</strong>
+          </div>
+        ))}
+      </div>
+    </main>
+  );
+}
+export default function Navbar() {
+  return (
+    <div
+      style={{
+        padding: 20,
+        borderBottom: "1px solid #333",
+        display: "flex",
+        justifyContent: "space-between"
+      }}
+    >
+      <strong style={{ color: "#d4af37" }}>ClipBand™</strong>
+
+      <div>
+        <a style={{ color: "white", marginRight: 15 }} href="/">
+          Accueil
+        </a>
+      </div>
+    </div>
+  );
+}
